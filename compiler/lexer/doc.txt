@@ -1,2 +1,7 @@
-compiler_name "file" hello this is a te se 1.00 1 1.21 1.
-compiler_name -e "source"
+x=123;
+** This comment spans
+   three lines and has a single * inside.
+   It closes here. **
+x+=1;
+return x;
+'a' ;
