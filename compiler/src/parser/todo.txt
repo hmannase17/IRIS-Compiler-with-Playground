@@ -1,0 +1,2 @@
+1. Implement LL(1) for now later compare the efficiency and replace with LALR(1)
+2. Include headers and use #pragma once

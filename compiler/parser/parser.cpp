@@ -1,8 +1,0 @@
-class Parser{
-private:
-
-
-public:
-
-
-};

@@ -1,0 +1,52 @@
+#include<bits/stdc++.h>
+#include<fstream>
+#include<sstream>
+#include<optional>
+
+#include "./headers/tokens.hpp"
+#include "./headers/error.hpp"
+
+#include<./lexer/lexer.cpp>
+#include<./parser/parser.cpp>
+
+int main(int argc, char* argv[]){
+    std::string source;
+
+    if(argc == 3 && std::string(argv[1]) == "-e") source = argv[2];
+    else if(argc == 2 && std::string(argv[1]) != "-e"){
+        std::ifstream file(argv[1]);
+        if(!file){
+            std::cerr << "Could not open " << argv[1] << std::endl;  // give your compiler name
+            return EXIT_FAILURE;
+        }
+
+        std::ostringstream sourceStream;
+        sourceStream << file.rdbuf();
+        source = sourceStream.str();
+        file.close();  // optional, as the file goes out of scope, it automatically gets closed
+    }
+    else {
+        std::cerr << "Invalid Command, Try: hydro <file> or hydro -e <source_code>" << std::endl;  // give your compiler name
+        return EXIT_FAILURE;
+    }
+    
+    try {
+        Lexer l = Lexer(source);
+
+        Parser p = Parser(l.getTokens());
+
+        // AST will be generated
+        
+        // Semantic
+
+        // Cpde generation
+
+        // Code Optimization
+    }
+    catch(const CompileError& error){
+        error.printError();
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
