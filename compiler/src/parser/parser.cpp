@@ -38,11 +38,31 @@ public:
     // unique_ptr -> automatically deletes that object when its owner is destroyed
     // We are gonna use move() to transfer ownership, we can use a normal pointers thing but it will be too messy to delete the tree after that
 
+    void parseCall(){
+        
+    }
+
     Unit parseUnit(){
         const auto next = peek();
         if(next && (*next == TokenType::VARIABLE || Literal::matches(*next))) return Unit{consume(*next)};
 
         throw CompileError("Expected a variable or literal", getLine());
+    }
+
+    void parseBracket(){
+
+    }
+
+    void parseSum(){
+        
+    }
+    
+    void parseProduct(){
+        
+    }    
+    
+    void parseComparison(){
+        
     }
     
     std::unique_ptr<Expression> parseExpression(){
@@ -63,6 +83,23 @@ public:
         }
         return left;
     }
+
+    void parseFrom(){}
+    void parseFor(){}
+    void parseWhile(){}
+
+    void parseIf(){
+        
+    }
+    
+    ReturnStatement parseReturnStatement(){
+        Token token = consume(TokenType::RETURN);
+        return ReturnStatement(token, parseExpression());
+    }
+    
+    void parseUpdate(){
+        
+    }
     
     Assignment parseAssignment(){
         Token target = consume(TokenType::VARIABLE);
@@ -70,13 +107,33 @@ public:
         
         return Assignment{std::move(target), parseExpression()};
     }
-
+    
+    void parseDeclaration(){
+        
+    }
+    
     void parseStatement(){
         Assignment statement = parseAssignment();
         consume(TokenType::SEMI);
     }
+    
+    void parseBlock(){
+        
+    }
+    
+    void parseParameter(){
 
-    void parseReturnStatement(){
+    }
+
+    void parseType(){
+
+    }
+
+    void parseFunction(){
+
+    }
+
+    void parseProgram(){
 
     }
 };

@@ -5,18 +5,6 @@
 #include<sstream>
 #include<optional>
 
-struct Token {
-    TokenType type;
-    int line;
-    std::optional<std::string> value;
-
-    Token(TokenType type, int currentLine, std::optional<std::string> value = std::nullopt){
-        this->type = type;
-        this->line = currentLine;
-        this->value = value;   // will keep it epmty if nullopt
-    }
-};
-
 enum class TokenType {
     RETURN,
     INT_LIT,
@@ -201,3 +189,14 @@ std::string tokenTypeName(TokenType type) {
 
     return "UNKNOWN";
 }
+struct Token {
+    TokenType type;
+    int line;
+    std::optional<std::string> value;
+
+    Token(TokenType type, int currentLine, std::optional<std::string> value = std::nullopt){
+        this->type = type;
+        this->line = currentLine;
+        this->value = value;   // will keep it epmty if nullopt
+    }
+};
