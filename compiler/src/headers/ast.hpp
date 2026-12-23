@@ -11,6 +11,13 @@ struct Literal{
     }
 };
 
+struct Datatype{
+    static bool matches(TokenType type){
+        return type == TokenType::INT || type == TokenType::FLT ||
+               type == TokenType::CH || type == TokenType::VOID;
+    }
+};
+
 struct BinaryOperator{
     static constexpr bool matchesProduct(TokenType type){
         return type == TokenType::MUL_OPERATOR || type == TokenType::DIV_OPERATOR;

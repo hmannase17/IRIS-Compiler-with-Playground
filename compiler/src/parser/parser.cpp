@@ -1,9 +1,9 @@
 #include<bits/stdc++.h>
 #include<optional>
 
-#include "./headers/tokens.hpp"
-#include "./headers/error.hpp"
-#include "./headers/ast.hpp"
+#include "../headers/tokens.hpp"
+#include "../headers/error.hpp"
+#include "../headers/ast.hpp"
 
 class Parser {
 private:
@@ -41,6 +41,7 @@ public:
     std::unique_ptr<Expression> parseUnit(){   // Unit can be a literal, variable or a funtion call
         const auto next = peek();
         
+        if(next == TokenType::LEFT_OPEN) return parseBracket();
         if(next == TokenType::VARIABLE && peek(1) == TokenType::LEFT_OPEN) return parseCall();
         
         if(next && (*next == TokenType::VARIABLE || Literal::matches(*next))){
@@ -49,7 +50,7 @@ public:
             return exp;
         }
 
-        throw CompileError("Expected a variable or literal", getLine());
+        throw CompileError("Expected a variable, literal, call, or opening parenthesis", getLine());
     }
     
     std::unique_ptr<Expression> parseBracket(){
@@ -115,8 +116,49 @@ public:
         return left;
     }
     
+    std::unique_ptr<Expression> parseLogicalAnd(){
+        auto left = parseComparison();
+
+        while(const auto next = peek()){
+            if(*next != TokenType::AND_OPERATOR && *next != TokenType::NAND_OPERATOR) break;
+
+            auto node = std::make_unique<Expression>(consume(*next));
+            node->left = std::move(left);
+            node->right = parseComparison();
+            left = std::move(node);
+        }
+
+        return left;
+    }
+
+    std::unique_ptr<Expression> parseLogicalXor(){
+        auto left = parseLogicalAnd();
+
+        while(peek() == TokenType::XOR_OPERATOR){
+            auto node = std::make_unique<Expression>(consume(TokenType::XOR_OPERATOR));
+            node->left = std::move(left);
+            node->right = parseLogicalAnd();
+            left = std::move(node);
+        }
+
+        return left;
+    }
+
+    std::unique_ptr<Expression> parseLogicalOr(){
+        auto left = parseLogicalXor();
+
+        while(peek() == TokenType::OR_OPERATOR){
+            auto node = std::make_unique<Expression>(consume(TokenType::OR_OPERATOR));
+            node->left = std::move(left);
+            node->right = parseLogicalXor();
+            left = std::move(node);
+        }
+
+        return left;
+    }
+
     std::unique_ptr<Expression> parseExpression(){
-        return parseComparison();   // Imagine building tree upward by adding blocks
+        return parseLogicalOr();   // Imagine building tree upward by adding blocks
         // comparision alone, builds for no comparision as well
     }
 
@@ -345,6 +387,7 @@ public:
         }
 
         consume(TokenType::RIGHT_OPEN);
+        while(peek() == TokenType::NEW_LINE) consume(TokenType::NEW_LINE);
         f.body = parseBlock();
         return f;
     }

@@ -1,7 +1,0 @@
-x=123;
-** This comment spans
-   three lines and has a single * inside.
-   It closes here. **
-x+=1;
-return x;
-'a' ;

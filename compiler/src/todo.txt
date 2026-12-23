@@ -1,2 +1,3 @@
 1. Make the header files
-2. Fix a pipeline of flow of program
+2. Keeping two tables for the symbol table, one for function and another for Variable
+3. Fix a pipeline of flow of program

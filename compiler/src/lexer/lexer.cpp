@@ -1,10 +1,9 @@
 #include<bits/stdc++.h>
-#include<fstream>
-#include<sstream>
+#include<iostream>
 #include<optional>
 
-#include<./headers/tokens.hpp>
-#include<./headers/error.hpp>
+#include "../headers/tokens.hpp"
+#include "../headers/error.hpp"
 
 class Lexer {
 private:

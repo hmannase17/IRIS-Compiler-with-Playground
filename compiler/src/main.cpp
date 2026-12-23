@@ -4,10 +4,9 @@
 #include<optional>
 
 #include "./headers/tokens.hpp"
-#include "./headers/error.hpp"
-
-#include<./lexer/lexer.cpp>
-#include<./parser/parser.cpp>
+#include "headers/error.hpp"
+#include "lexer/lexer.cpp"
+#include "parser/parser.cpp"
 
 int main(int argc, char* argv[]){
     std::string source;
@@ -33,9 +32,11 @@ int main(int argc, char* argv[]){
     try {
         Lexer l = Lexer(source);
 
-        Parser p = Parser(l.getTokens());
+        const auto tokens = l.getTokens();
+        Parser p(tokens);
 
         // AST will be generated
+        Program program = p.parseProgram();
         
         // Semantic
 

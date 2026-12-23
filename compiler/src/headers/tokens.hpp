@@ -1,5 +1,5 @@
 #pragma once
-
+#include<iostream>
 #include<bits/stdc++.h>
 #include<fstream>
 #include<sstream>
@@ -65,7 +65,6 @@ enum class TokenType {
 };
 
 const std::unordered_map<std::string, TokenType> keywords{
-    {"print",  TokenType::PRINT},
     {"int",    TokenType::INT},
     {"ch",     TokenType::CH},
     {"flt",    TokenType::FLT},
