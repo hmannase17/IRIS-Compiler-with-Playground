@@ -1,3 +1,32 @@
 1. Implement LL(1) for now later compare the efficiency and replace with LALR(1)
 2. Include headers and use #pragma once
 3. I have added the flow of program from bottom to top(as in the code)
+4. Declaration is allowed inside the FROM and FOR loop so, we will have to initialize a default value
+
+-> To future self
+Building this was the hardest part till now, study the flow first, it's bottom to top in ast.hpp
+But for parsing build smallest blocks first from top to down as written in code
+
+Smallest Block piecing together --
+1. parseCall()
+2. parseUnit()
+3. parseBracket()
+4. parseProduct()
+5. parseSum()
+6. parseComparison()
+7. parseExpression()
+8. parseReturnStatement()
+9. parseUpdate()
+10. parseAssignment()
+11. parseType()
+12. parseDeclaration()
+13. parseFrom()
+14. parseFor()
+15. parseWhile()
+16. parseIf()
+17. parseStatement() (including getout and skip)
+18. parseBlock()
+19. parseParameter()
+20. parseFunction()
+21. parseProgram()
+22. Print the AST from main().
