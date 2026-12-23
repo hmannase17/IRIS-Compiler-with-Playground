@@ -3,7 +3,7 @@
 
 #include "../headers/tokens.hpp"
 #include "../headers/error.hpp"
-#include "../headers/ast.hpp"
+#include "../headers/abstract.hpp"
 
 class Parser {
 private:

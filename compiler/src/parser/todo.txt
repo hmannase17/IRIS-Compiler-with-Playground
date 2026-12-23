@@ -4,7 +4,7 @@
 4. Declaration is allowed inside the FROM and FOR loop so, we will have to initialize a default value
 
 -> To future self
-Building this was the hardest part till now, study the flow first, it's bottom to top in ast.hpp
+Building this was the hardest part till now, study the flow first, it's bottom to top in abstract.hpp
 But for parsing build smallest blocks first from top to down as written in code
 
 Smallest Block piecing together --

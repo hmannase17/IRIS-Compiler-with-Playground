@@ -5,6 +5,8 @@
 
 #include "./headers/tokens.hpp"
 #include "headers/error.hpp"
+#include "headers/symbol.hpp"
+#include "headers/semantic.hpp"
 #include "lexer/lexer.cpp"
 #include "parser/parser.cpp"
 
@@ -38,9 +40,17 @@ int main(int argc, char* argv[]){
         // AST will be generated
         Program program = p.parseProgram();
         
+        // Symbol table and read all the functions first
+        SymbolTable st;
+        
+        // Fill the fucntion table inside the semantic analyzer
+        // Now traverse the tree and keep updating the symbol table, it is dynamic 
+        
         // Semantic
+        SemanticAnalyzer semantic;
+        semantic.analyzeProgram(program, st);
 
-        // Cpde generation
+        // Code generation
 
         // Code Optimization
     }

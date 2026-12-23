@@ -1,3 +1,4 @@
 1. At each step create a document to understand the flow and what you implemented and why
 2. Also explain what challenges you build and how you overcame it.
 3. Add references as well, tell the architecture and working of your code
+4. Built-in functions will be taken care in the semantic analysis.

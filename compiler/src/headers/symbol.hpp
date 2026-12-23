@@ -3,16 +3,21 @@
 #include<iostream>
 
 #include "tokens.hpp"
-#include "ast.hpp"
+#include "abstract.hpp"
+#include "error.hpp"
 
 struct functionSignature {
     const Function* ptr;   // this will point to the node directly to avoid duplication of the same thing
+
+    functionSignature(const Function* ptr): ptr(ptr) {}
 };
 
 struct variableNode {
-    int scope_number;
     TokenType type;
+    int scope_number;
     int line;
+
+    variableNode(TokenType type, int scope, int line) : type(type), scope_number(scope), line(line) {}
 };
 
 class SymbolTable{
@@ -26,32 +31,64 @@ private:
 
 public:
 
-void fillFunctionTable(const Program& program){
-        // traverse the AST and if you come accross the function node
-        // map it's name to the node itself
+    void fillFunctionTable(const Program& program){
+        // traverse the AST and if you come accross the function node map it's name to the node itself
+        // CRUCIAL: All the functions will be at the second level just below the program
+        for(const auto& func: program.functions) declareFunction(func.name.value.value(), &func);
+    }
 
+    void declareFunction(std::string name, const Function* ptr){
+        // duplicate, we do not allow nested functions
+        if(const auto it = findFunction(name)) throw CompileError(name + " already declared before " , ptr->name.line);
+
+        functionSignature f(ptr);
+
+        functionTable.emplace(name, f);
     }
 
     const functionSignature* findFunction(const std::string& name) const{
-
+        auto it = functionTable.find(name);
+        if(it != end(functionTable)) return &it->second;
+        return nullptr;
     }
 
-    void enterScope(){
-        // increase scope
-
+    int enterScope(){
+        return currentScope++;
     }
 
+    // identifier table need to be updated dynamically, remove the last entries to this scope
     void leaveScope(int scope){
-        // identifier table need to be updated dynamically
-        // remove the last entries to this scope
+        if(scope <= 0 || scope != currentScope) return;
 
+        for(const auto& s : scopeToNode[scope]){
+            auto it = identifierTable.find(s);
+            if(it == end(identifierTable)) continue;
+
+            auto& bindings = it->second;
+
+            if(bindings.back().scope_number == scope) {
+                if(bindings.size() == 1) identifierTable.erase(s);
+                else bindings.pop_back();
+            }
+        }
+        scopeToNode.erase(scope);
+        currentScope--;
     }
 
     const variableNode* findVariable(const std::string& name) const{
+        auto it = identifierTable.find(name);
+        if(it == end(identifierTable)) return nullptr;
 
+        return &it->second.back();  // latest value
     }
 
     void declareVariable(std::string name, TokenType type, int line){
+        if(const auto it = findVariable(name)){  // duplicate, check scope 
+            if(it->scope_number == currentScope) throw CompileError(name + " already declared before " , line);
+        }
         
+        variableNode node(type, currentScope, line);
+        identifierTable[name].push_back(node);
+        scopeToNode[currentScope].push_back(name);
     }
 };

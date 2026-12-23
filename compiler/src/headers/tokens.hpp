@@ -64,6 +64,13 @@ enum class TokenType {
     TAB
 };
 
+const std::unordered_map<TokenType, TokenType> literals{
+    {TokenType::INT_LIT,    TokenType::INT},
+    {TokenType::FLOAT_LIT,  TokenType::FLT},
+    {TokenType::CHAR_LIT,   TokenType::CH},
+    {TokenType::STRING_LIT, TokenType::STRING_LIT},
+};
+
 const std::unordered_map<std::string, TokenType> keywords{
     {"int",    TokenType::INT},
     {"ch",     TokenType::CH},
