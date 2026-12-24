@@ -48,6 +48,7 @@ enum class TokenType {
     INT,
     CH,
     FLT,
+    STRING,
     VOID,
     IF,
     ELSEIF,
@@ -68,7 +69,7 @@ const std::unordered_map<TokenType, TokenType> literals{
     {TokenType::INT_LIT,    TokenType::INT},
     {TokenType::FLOAT_LIT,  TokenType::FLT},
     {TokenType::CHAR_LIT,   TokenType::CH},
-    {TokenType::STRING_LIT, TokenType::STRING_LIT},
+    {TokenType::STRING_LIT, TokenType::STRING}
 };
 
 const std::unordered_map<std::string, TokenType> keywords{
@@ -134,6 +135,7 @@ std::string tokenTypeName(TokenType type) {
         case TokenType::FLOAT_LIT:  return "FLOAT_LIT";
         case TokenType::CHAR_LIT:   return "CHAR_LIT";
         case TokenType::STRING_LIT: return "STRING_LIT";
+        case TokenType::STRING:     return "STRING";
         case TokenType::VARIABLE:   return "VARIABLE";
         case TokenType::SPECIAL:    return "SPECIAL";
 

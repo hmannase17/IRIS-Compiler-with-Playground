@@ -53,7 +53,7 @@ public:
     }
 
     int enterScope(){
-        return currentScope++;
+        return ++currentScope;
     }
 
     // identifier table need to be updated dynamically, remove the last entries to this scope

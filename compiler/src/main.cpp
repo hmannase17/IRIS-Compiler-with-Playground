@@ -6,7 +6,8 @@
 #include "./headers/tokens.hpp"
 #include "headers/error.hpp"
 #include "headers/symbol.hpp"
-#include "headers/semantic.hpp"
+
+#include "semantic/semantic.cpp"
 #include "lexer/lexer.cpp"
 #include "parser/parser.cpp"
 
@@ -51,6 +52,7 @@ int main(int argc, char* argv[]){
         semantic.analyzeProgram(program, st);
 
         // Code generation
+        
 
         // Code Optimization
     }

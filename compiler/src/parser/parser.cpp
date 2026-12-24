@@ -116,15 +116,23 @@ public:
         return left;
     }
     
+    std::unique_ptr<Expression> parseLogicalNot(){
+        if(peek() != TokenType::NOT_OPERATOR) return parseComparison();
+
+        auto node = std::make_unique<Expression>(consume(TokenType::NOT_OPERATOR));
+        node->right = parseLogicalNot();
+        return node;
+    }
+
     std::unique_ptr<Expression> parseLogicalAnd(){
-        auto left = parseComparison();
+        auto left = parseLogicalNot();
 
         while(const auto next = peek()){
             if(*next != TokenType::AND_OPERATOR && *next != TokenType::NAND_OPERATOR) break;
 
             auto node = std::make_unique<Expression>(consume(*next));
             node->left = std::move(left);
-            node->right = parseComparison();
+            node->right = parseLogicalNot();
             left = std::move(node);
         }
 
