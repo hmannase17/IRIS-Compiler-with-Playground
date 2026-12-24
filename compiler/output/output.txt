@@ -1,0 +1,8 @@
+.intel_syntax noprefix
+.text
+.globl main
+main:
+Label_start_0:
+push rbp
+mov rbp, rsp
+sub rsp, 16

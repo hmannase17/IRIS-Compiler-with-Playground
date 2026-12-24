@@ -12,7 +12,9 @@ struct BuiltinSignature{
 
 inline const std::unordered_map<std::string, std::vector<BuiltinSignature>> builtInFunction{
     {"get", {
-        {TokenType::INT, {}},
+        {TokenType::INT, {}},  // default when no type is expected
+        {TokenType::FLT, {}},
+        {TokenType::CH, {}},
     }},
 
     {"print", {

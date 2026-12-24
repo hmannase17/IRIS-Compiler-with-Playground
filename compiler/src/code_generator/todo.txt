@@ -7,5 +7,15 @@
     or Use a local scope stack or any other mechanism inside the code generator
 7. We need to assign the offset relative to the stack frame and calculate the frame size, refer to DPPL for this.
 8. Add any padding for stack alignment.
+9. Optimize by using constant folding and other methods.
+10. Create a short understanding file for later as well, to keep things in mind
 
 Each function has one frame layout, and each call gets its own stack frame. A variable’s offset tells you where it lives relative to that call’s frame pointer. An if or loop block uses the same frame, while your symbol table tracks which declaration is visible. If the block declares its own x, it gets a separate slot. If it simply assigns x = 8, it updates the nearest visible x. When the block ends, its local bindings disappear, and any change made to the outer x persists.
+
+Reference - https://www.youtube.com/watch?v=u_-oQx_4jvo
+Reference - https://mars-research.github.io/cs5460/2026/x86-asm-nasm/
+
+Here’s how the string works-
+1. When generateExpression() sees "hansraj" for the first time, it creates a label and saves it in stringLabels. It emits lea rax, [rip+Label_string_3], which loads the string’s address when the program runs.
+2. If "hansraj" appears again, the generator reuses that label.
+3. After generating all functions, generateProgram() writes the label and the bytes for hello followed by a zero byte into the read-only data section. That’s where the address points.

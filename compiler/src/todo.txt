@@ -3,3 +3,4 @@
 3. Fix a pipeline of flow of program
 4. Type checking is done inside the semantic analyzer
 5. Make the unnecessary members and methods private
+6. Add array and string

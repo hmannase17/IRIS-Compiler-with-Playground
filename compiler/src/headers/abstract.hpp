@@ -52,6 +52,7 @@ struct Unit{  // a literal or variable, just one thing, smallest unit
 
 struct Expression{
     Token token;
+    std::optional<TokenType> resultType;  // resolved during semantic analysis
     
     std::unique_ptr<Expression> left;
     std::unique_ptr<Expression> right;

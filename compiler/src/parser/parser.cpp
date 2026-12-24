@@ -190,6 +190,7 @@ public:
     
     std::unique_ptr<Statement> parseReturnStatement(){
         Token token = consume(TokenType::RETURN);
+        if(peek() == TokenType::SEMI) return std::make_unique<ReturnStatement>(token, nullptr);
         return std::make_unique<ReturnStatement>(token, parseExpression());
     }
     
