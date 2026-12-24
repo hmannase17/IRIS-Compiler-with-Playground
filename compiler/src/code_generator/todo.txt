@@ -1,0 +1,11 @@
+1. We are following x64-(64) bit convention, learn about their registers
+2. Functions keep a unique label
+3. Each if and while or scoped thing should have a separate label so that we can differentiate between them
+4. Just keep a counter for them and use label + to_string(countr)
+5. We maintain a local scope stack to track which variale a name refers to at a particular line
+6. There's two ways of implementing this-> reuse SymbolTable with some modificatons, do not remove binding to know the lifecycle
+    or Use a local scope stack or any other mechanism inside the code generator
+7. We need to assign the offset relative to the stack frame and calculate the frame size, refer to DPPL for this.
+8. Add any padding for stack alignment.
+
+Each function has one frame layout, and each call gets its own stack frame. A variable’s offset tells you where it lives relative to that call’s frame pointer. An if or loop block uses the same frame, while your symbol table tracks which declaration is visible. If the block declares its own x, it gets a separate slot. If it simply assigns x = 8, it updates the nearest visible x. When the block ends, its local bindings disappear, and any change made to the outer x persists.

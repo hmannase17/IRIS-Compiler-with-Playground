@@ -10,6 +10,7 @@
 #include "semantic/semantic.cpp"
 #include "lexer/lexer.cpp"
 #include "parser/parser.cpp"
+#include "code_generator/code_generator.cpp"
 
 int main(int argc, char* argv[]){
     std::string source;
@@ -38,7 +39,7 @@ int main(int argc, char* argv[]){
         const auto tokens = l.getTokens();
         Parser p(tokens);
 
-        // AST will be generated
+        // Abstract Syntax Tree will be generated
         Program program = p.parseProgram();
         
         // Symbol table and read all the functions first
@@ -47,14 +48,23 @@ int main(int argc, char* argv[]){
         // Fill the fucntion table inside the semantic analyzer
         // Now traverse the tree and keep updating the symbol table, it is dynamic 
         
-        // Semantic
+        // Semantic, produces Annotated Syntax Tree
         SemanticAnalyzer semantic;
         semantic.analyzeProgram(program, st);
 
         // Code generation
-        
+        std::filesystem::create_directories("../output");
+        std::ofstream output("../output/output.txt");
+        if (!output.is_open()) throw CompileError("Unable to open output file", -1);
+
+        CodeGenerator generator(output, st);
+        generator.mapFrameLayout(program);  // make the function's frame layout for runtime
+        generator.generateProgram(program);  // this will write in the output file
 
         // Code Optimization
+
+
+        // handle the output file and delete just in case
     }
     catch(const CompileError& error){
         error.printError();

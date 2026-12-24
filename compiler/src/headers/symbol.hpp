@@ -16,6 +16,7 @@ struct variableNode {
     TokenType type;
     int scope_number;
     int line;
+    std::optional<int> offset;
 
     variableNode(TokenType type, int scope, int line) : type(type), scope_number(scope), line(line) {}
 };
@@ -82,12 +83,13 @@ public:
         return &it->second.back();  // latest value
     }
 
-    void declareVariable(std::string name, TokenType type, int line){
+    void declareVariable(std::string name, TokenType type, int line, std::optional<int> offset = std::nullopt){
         if(const auto it = findVariable(name)){  // duplicate, check scope 
             if(it->scope_number == currentScope) throw CompileError(name + " already declared before " , line);
         }
         
         variableNode node(type, currentScope, line);
+        node.offset = offset;
         identifierTable[name].push_back(node);
         scopeToNode[currentScope].push_back(name);
     }
