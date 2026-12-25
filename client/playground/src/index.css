@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme inline {
+    --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk", "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --color-canvas: var(--iris-canvas);
+    --color-surface: var(--iris-surface);
+    --color-line: var(--iris-line);
+    --color-ink: var(--iris-ink);
+    --color-muted: var(--iris-muted);
+    --color-accent: var(--iris-accent);
+    --color-accent-soft: var(--iris-accent-soft);
+}
+
+:root {
+    color-scheme: light;
+    --iris-canvas: #c1cad5;
+    --iris-surface: #dbe1e8;
+    --iris-line: #a4b2c3;
+    --iris-ink: #162941;
+    --iris-muted: #40536b;
+    --iris-accent: #295591;
+    --iris-accent-soft: #ccd6e3;
+}
+
+.dark {
+    color-scheme: dark;
+    --iris-canvas: #1b2636;
+    --iris-surface: #253245;
+    --iris-line: #43556b;
+    --iris-ink: #edf3fc;
+    --iris-muted: #afc1d9;
+    --iris-accent: #9ec6ff;
+    --iris-accent-soft: #304158;
+}
+
+.iris-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.iris-reveal[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .iris-reveal {
+        transition: grid-template-rows 300ms ease-in-out, opacity 300ms ease-in-out;
+    }
+}
+
+.iris-moon {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    box-shadow: inset 0.25rem -0.125rem 0 0 currentColor;
+}
+
+.iris-sun {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.iris-sun::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.5px;
+    height: 1.5px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 -7px, 0 7px, 7px 0, -7px 0, 5px 5px, -5px 5px, 5px -5px, -5px -5px;
+    content: "";
+}
+
+.panel-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 4px 10px 4px 14px;
+    background: var(--iris-accent-soft);
+    border-bottom: 1px solid var(--iris-line);
+}
+
+.panel-title {
+    grid-column: 1;
+    font: 700 1.125rem/1.3 "Lora", Georgia, serif;
+    text-align: left;
+}
+
+.panel-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 4px;
+}
+
+.run-status {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--iris-muted);
+}
+
+.run-message {
+    font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.45 Consolas, "Liberation Mono", monospace;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.run-status[data-status="passed"] { color: #11633e; }
+.run-status[data-status="failed"] { color: #992c36; }
+.dark .run-status[data-status="passed"] { color: #8fe5b6; }
+.dark .run-status[data-status="failed"] { color: #ffadaf; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .run-status { transition: color 220ms; }
+}

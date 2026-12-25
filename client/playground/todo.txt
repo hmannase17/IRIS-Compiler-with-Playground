@@ -1,0 +1,4 @@
+1. reset editor 
+2. history of recent code
+3. download source code
+4. use localStorage for saving and caching some info.

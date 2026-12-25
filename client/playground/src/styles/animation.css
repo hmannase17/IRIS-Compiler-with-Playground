@@ -1,0 +1,26 @@
+
+.iris-pulse {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    color: var(--iris-accent);
+}
+
+.iris-pulse span {
+    width: 3px;
+    height: 8px;
+    border-radius: 3px;
+    background: currentColor;
+}
+
+.iris-pulse span:nth-child(even) { height: 14px; animation-delay: -0.35s; }
+.iris-pulse span:nth-child(3) { height: 21px; background: var(--iris-ink); animation-delay: -0.7s; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .iris-pulse span { animation: iris-wave 2.4s ease-in-out infinite; }
+}
+
+@keyframes iris-wave {
+    50% { transform: scaleY(0.55); }
+}
