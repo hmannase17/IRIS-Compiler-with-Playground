@@ -6,8 +6,7 @@ IRIS is a statically typed language that compiles to native **Windows x64** prog
 
 [Run an example](#run-an-example) · [Start the playground](PlayGround/README.md) · [Learn IRIS](docs/language.md) · [Grammar](docs/language.md#grammar) · [Compiler stages](#compiler-stages) · [Example AST](#example-ast)
 
-[![Play the IRIS demo showing how n * 7 compiles to a Windows x64 multiply instruction](docs/screenshots/iris-showcase.png)][showcase]
-
+[![Play the IRIS demo showing how n * 7 compiles to a Windows x64 multiply instruction](docs/screenshots/iris-showcase.png)][showcase]<br>
 **[Watch the demo (1:08)][showcase]** · Follow `print(n * 7);` from the editor through the syntax tree and x64 assembly to `42` in the console.
 
 [showcase]: https://github.com/user-attachments/assets/9d832fb3-49c0-450c-93ec-dde267816be0
