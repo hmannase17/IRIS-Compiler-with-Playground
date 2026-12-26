@@ -1,0 +1,7 @@
+.program-output {
+    color: #000;
+}
+
+.dark .program-output {
+    color: var(--iris-ink);
+}

@@ -1,6 +1,0 @@
-1. Make the header files
-2. Keeping two tables for the symbol table, one for function and another for Variable
-3. Fix a pipeline of flow of program
-4. Type checking is done inside the semantic analyzer
-5. Make the unnecessary members and methods private
-6. Add array and string

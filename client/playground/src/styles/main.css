@@ -1,9 +1,0 @@
-@import "tailwindcss";
-
-.header{
-    display: flex;
-    gap: 5vw;
-    justify-content: space-between;    
-    align-items: center;
-    
-}

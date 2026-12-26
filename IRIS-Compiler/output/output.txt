@@ -1,0 +1,24 @@
+.intel_syntax noprefix
+.text
+.globl main
+main:
+Label_start_0:
+push rbp
+mov rbp, rsp
+sub rsp, 16
+mov eax, 0
+mov DWORD PTR [rbp-4], eax
+mov eax, DWORD PTR [rbp-4]
+sub rsp, 16
+mov DWORD PTR [rsp], eax
+mov eax, 1
+mov ecx, eax
+mov eax, DWORD PTR [rsp]
+add rsp, 16
+add eax, ecx
+mov DWORD PTR [rbp-4], eax
+mov eax, DWORD PTR [rbp-4]
+jmp Label_exit_start_1
+Label_exit_start_1:
+leave
+ret

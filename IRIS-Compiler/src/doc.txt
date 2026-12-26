@@ -1,0 +1,17 @@
+larger -> int(int a, int b){
+    if(a > b){
+        return a;
+    }
+    return b;
+}
+
+start -> int(){
+    int best = get();
+    for(int i = 0; i < 2; i++){
+        int next = get();
+        best = larger(best, next);
+    }
+    print("Largest value:");
+    print(best);
+    return 0;
+}
