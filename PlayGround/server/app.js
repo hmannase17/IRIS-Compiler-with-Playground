@@ -18,6 +18,10 @@ const PORT = process.env.PORT;
 const bucketCapacity = Number(process.env.BUCKET_SIZE ?? 5);
 const refillRate = Number(process.env.REFILL_RATE ?? 1);
 const expiryTime = Math.ceil(bucketCapacity / refillRate) * 1000;
+const maxProcesses = Number(process.env.MAX_PROCESSES ?? 5);
+const maxQueueSize = Number(process.env.MAX_QUEUE_SIZE ?? 12);
+let availableSlots = maxProcesses;
+const processQ = [];
 
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -41,7 +45,7 @@ app.use('/api/run', (req, res, next) => {
 app.use(express.json());
 
 // the endpoint
-app.post('/api/run', rateLimiter, handleSource);  // rate Limiting , using token bucket
+app.post('/api/run', rateLimiter, concurrencyLimiter(handleSource));  // rate Limiting , using token bucket
 
 async function handleSource(req, res){
     // Extract source program and input
@@ -200,3 +204,66 @@ function cleanUpMap(){
 
 setInterval(cleanUpMap, 60000).unref();  // unref() it tells node that this shouldn't keep the process alive, that is run this until app.listen() is active
 // if the user is not active
+
+function concurrencyLimiter(handler){
+    return async function(req, res, next){
+        if(availableSlots === 0 && processQ.length >= maxQueueSize){
+            return res.status(503).json({
+                message: "Server is too busy right now!",
+                status: "failed"
+            });
+        }
+
+        const allotted = await acquire(res);
+        if(!allotted) return;  // Request was cancelled while waiting
+
+        try{
+            if(res.destroyed) return;
+            await handler(req, res);  // execute handleSource
+        }
+        finally{
+            release();  // always release the slot, no matter what
+        }
+    }
+}
+
+function acquire(res){
+    if(availableSlots > 0){
+        availableSlots--;
+        return true;
+    }
+
+    // No available slot, wait in queue, we create a pending promise
+    return new Promise((resolve) => {
+        const entry = {resolve, res, cancel};  // queue entry
+
+        function cancel(){
+            const index = processQ.indexOf(entry);
+            if(index !== -1){
+                processQ.splice(index, 1);  // remove this from queue
+                resolve(false);  // cancelled, no slot acquired
+            }
+        }
+
+        res.once('close', cancel);  // Listen for client disconnection
+        processQ.push(entry);
+        if(res.destroyed) cancel();
+    });
+}
+
+function release(){
+    while(processQ.length > 0){
+        const entry = processQ.shift(); // oldest waiting request
+        entry.res.off('close', entry.cancel); // Remove waiting cancellation listener
+
+        if(entry.res.destroyed){
+            entry.resolve(false);
+            continue;
+        }
+
+        // Transfer the slot directly to the waiting request
+        entry.resolve(true);
+        return;
+    }
+   availableSlots++;
+}
