@@ -10,10 +10,10 @@ export default function Header({ theme, onToggleTheme }) {
     return (
         <header className="border-b border-line bg-surface px-4 py-3 sm:px-6">
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-3 sm:gap-x-6">
-                <div className="flex items-center gap-2">
+                <a href="/" aria-label="IRIS home" className="flex items-center justify-self-start gap-2">
                     <img className="size-8 shrink-0 rounded-lg object-contain sm:size-10" src={logo} alt="" />
                     <h1 className="font-display text-xl leading-none font-bold tracking-tight sm:text-2xl">IRIS</h1>
-                </div>
+                </a>
 
                 <div className="min-w-0 overflow-hidden text-center font-mono text-xs text-muted">
                     <Animation />

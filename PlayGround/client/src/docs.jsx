@@ -12,7 +12,7 @@ const source = 'https://github.com/hmannase17/IRIS-Compiler-with-Playground/blob
 const intro = [
     'IRIS is a statically typed language that compiles to native Windows x64 programs. Try a short program in the playground, then follow the same code through the compiler.',
     '### Print a greeting',
-    'Open the [playground](/) and select **Hello, IRIS** under **Input → Examples**. The editor starts with this program.',
+    'Open the [playground](/playground/) and select **Hello, IRIS** under **Input → Examples**. The editor starts with this program.',
     '```text\n' + examples[0].code + '```',
     'Press **Run**. The console prints **Hello, IRIS!** on its own line.',
     '### How it works',
@@ -134,8 +134,8 @@ export default function Docs() {
     }
     return <div className={'guide font-sans' + (dark ? ' dark' : '')}>
         <header><div>
-            <a className="wordmark" href="#introduction"><img src={logo} alt="" />IRIS <span>Docs</span></a>
-            <a className="open-editor" href="/">Playground ↗</a>
+            <a className="wordmark" href="/" aria-label="IRIS home"><img src={logo} alt="" />IRIS <span>Docs</span></a>
+            <a className="open-editor" href="/playground/">Playground ↗</a>
             <button className="theme" aria-label={dark ? 'Use light theme' : 'Use dark theme'} onClick={toggle}>
                 <span className={dark ? 'iris-sun' : 'iris-moon'} />
             </button>

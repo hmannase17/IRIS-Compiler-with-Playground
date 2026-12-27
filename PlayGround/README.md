@@ -51,7 +51,7 @@ npm.cmd ci
 npm.cmd run dev -- --port 5173 --strictPort
 ```
 
-Open [localhost:5173](http://localhost:5173). After changing an environment file, restart the corresponding process.
+Open the [IRIS homepage](http://localhost:5173/) and select **Playground**, or go straight to the [editor](http://localhost:5173/playground/). After changing an environment file, restart the corresponding process.
 
 Open [IRIS Docs](http://localhost:5173/docs/) or click **Docs** in the header. Press `/` to search, then Enter to open the first matching topic.
 
@@ -118,7 +118,7 @@ Keep this setup local. The origin check does not authenticate callers. Only the 
 
 ## Building the website
 
-From `PlayGround/client`, run `npm.cmd run build`. The output includes both `dist/index.html` and `dist/docs/index.html`. Build from the repository checkout so Vite can read `docs/language.md` and both README files. The static site still needs a running Windows API to execute programs.
+From `PlayGround/client`, run `npm.cmd run build`. The build puts the homepage at `dist/index.html`, the editor at `dist/playground/index.html` and the guide at `dist/docs/index.html`. Build from the repository checkout so Vite can read `docs/language.md` and both README files. The static site still needs a running Windows API to execute programs.
 
 ## Troubleshooting
 

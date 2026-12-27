@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  appType: 'mpa',
   devtools: { 
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
@@ -12,7 +13,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        playground: fileURLToPath(new URL('index.html', import.meta.url)),
+        home: fileURLToPath(new URL('index.html', import.meta.url)),
+        playground: fileURLToPath(new URL('playground/index.html', import.meta.url)),
         docs: fileURLToPath(new URL('docs/index.html', import.meta.url)),
       },
     },
