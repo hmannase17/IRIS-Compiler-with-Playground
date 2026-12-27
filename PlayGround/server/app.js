@@ -10,8 +10,14 @@ const execute = promisify(execFile);
 
 const app = express();
 
+const buckets = new Map();   // Map for storing ip
+
 require("dotenv").config();
+
 const PORT = process.env.PORT;
+const bucketCapacity = Number(process.env.BUCKET_SIZE ?? 5);
+const refillRate = Number(process.env.REFILL_RATE ?? 1);
+const expiryTime = Math.ceil(bucketCapacity / refillRate) * 1000;
 
 const FRONTEND_URL = process.env.FRONTEND_URL;
 
@@ -31,10 +37,11 @@ app.use('/api/run', (req, res, next) => {
     res.sendStatus(204);
 });
 
+
 app.use(express.json());
 
 // the endpoint
-app.post('/api/run', handleSource);
+app.post('/api/run', rateLimiter, handleSource);  // rate Limiting , using token bucket
 
 async function handleSource(req, res){
     // Extract source program and input
@@ -150,3 +157,46 @@ async function executeProgram(executable, input, signal) {
         await execute(sandbox, [profile, '--cleanup'], { windowsHide: true });  // delete the profile
     }
 }
+
+
+function rateLimiter(req, res, next){
+
+    const ip = req.ip;
+
+    if(!buckets.has(ip)){
+        buckets.set(ip, {
+            tokens: bucketCapacity-1,  // assuming consumed first request
+            lastRefill: Date.now()
+        })
+    }
+    else {
+        const bucket = buckets.get(ip);
+        const now = Date.now();
+        const timeElapsed = now - bucket.lastRefill;
+
+        if(timeElapsed >= 1000){
+            const elapsedSeconds = Math.floor(timeElapsed / 1000);
+
+            bucket.tokens = Math.min(bucket.tokens + refillRate * elapsedSeconds, bucketCapacity);
+            bucket.lastRefill += elapsedSeconds * 1000;
+        }
+
+        if(bucket.tokens < 1) {
+            return res.status(429).json({
+                message: "Take it easy, man!",
+                status: "failed"
+            });
+        }
+        bucket.tokens--;  // consume token
+    }
+    next();
+}
+
+
+function cleanUpMap(){
+    const now = Date.now();
+    for (const [ip, bucket] of buckets) if(now - bucket.lastRefill >= expiryTime) buckets.delete(ip);
+}
+
+setInterval(cleanUpMap, 60000).unref();  // unref() it tells node that this shouldn't keep the process alive, that is run this until app.listen() is active
+// if the user is not active
